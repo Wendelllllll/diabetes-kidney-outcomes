@@ -4,6 +4,14 @@ The final Google document titled *Research Report* was reviewed on September 22,
 
 The report establishes the final study scope. The local notebooks establish what code is currently available. Neither has been treated as proof that the repository reproduces the final results.
 
+## What the earlier code estimates
+
+In the [mixed-effects notebook](../notebooks/02_longitudinal_mixed_effects.ipynb), I calculated the difference between each eGFR measurement and that participant’s baseline. The model groups observations by participant and allows each individual a different intercept. A patient with several visits therefore contributes multiple measurements without being counted as several people.
+
+- **Time origin.** The notebook labels pre-initiation measurements `Untreated` and sets their time to zero before standardizing time. The reference observations come from people who later started treatment. This coding cannot estimate a separate pre-treatment trend.
+- **Slopes.** The exploratory model includes additive time and treatment terms. It estimates a common time slope. In the final analysis I added treatment-by-time interactions, which allow the slopes to differ. A direct contrast would be needed to test the difference between the two treated groups.
+- **Endpoint definition.** Comparing baseline with the observation nearest week 104 can miss an earlier decline followed by recovery. Those two-point flags in the notebook answer a different question from the final Cox models, which address time to an event.
+
 ## Report and code comparison
 
 | Item | Final report | Available notebooks |

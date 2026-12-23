@@ -1,18 +1,21 @@
-# Kidney Outcomes in Type 2 Diabetes
+# Kidney function after starting diabetes medication
 
-I worked on this project for MED264 at UC San Diego to compare kidney-function changes in adults with type 2 diabetes receiving SGLT2 inhibitors or GLP-1 receptor agonists. The study used electronic health records from the All of Us Research Program.
+**UC San Diego · MED 264 · All of Us Research Program**
 
-The analysis covered two questions: how long patients took to reach a decline in estimated glomerular filtration rate (eGFR), and how eGFR changed across repeated measurements.
+Our team studied adults with type 2 diabetes who started an SGLT2 inhibitor (SGLT2i) or a GLP-1 receptor agonist (GLP-1RA). I was responsible for both statistical analyses in the final report. Each answers a different question about estimated glomerular filtration rate (eGFR).
 
-## Study and methods
+| Question | My analysis | What it uses |
+| --- | --- | --- |
+| How soon did eGFR decline by 20% or 40%? | Cox proportional hazards models | Time to each threshold within two years of treatment initiation |
+| How did eGFR change across visits? | Linear mixed-effects model with treatment-by-time interactions | Repeated measurements, with a random intercept for each patient |
 
-The final research report describes a cohort of **1,197 patients**: 803 in the GLP-1RA group and 394 in the SGLT2i group. Patients recorded as receiving both drug classes were excluded.
+I used SQL and Python to prepare longitudinal records, align laboratory measurements to drug exposure and calculate change from baseline. The [available Python notebook](notebooks/02_longitudinal_mixed_effects.ipynb) shows an earlier model with a shared time slope. The [analysis notes](docs/analysis-notes.md) distinguish that version from my final models.
 
-- **Cohort preparation:** SQL queries and Python processing linked demographic, medication, laboratory, and diagnosis records.
-- **Survival analysis:** Cox proportional hazards models assessed time to a 20% decline in eGFR, with a 40% decline as an additional endpoint, within two years of treatment initiation. The report also includes Kaplan–Meier curves and cumulative hazard plots.
-- **Longitudinal analysis:** A linear mixed-effects model used patient-level random intercepts and treatment-by-time interactions, with adjustment for demographic and comorbidity variables. Pre-treatment observations served as the reference treatment status.
+## Who entered the analysis?
 
-The survival-results section reports **1,141 patients** for the 20% endpoint. The report does not fully explain the reduction from the overall cohort, so these counts are kept separate here.
+The final report describes **1,197 patients**, including 803 in the GLP-1RA group and 394 in the SGLT2i group. We excluded patients recorded as receiving both classes. The survival section reports **1,141 patients** for the 20% endpoint. The report does not fully explain the difference, so the overall count should not be used as the sample size for every model.
+
+We linked demographic, medication, laboratory and diagnosis records. The report includes Kaplan–Meier curves and cumulative hazard plots alongside the Cox models. The longitudinal model adjusted for demographics and comorbidities and used pre-treatment observations as its reference.
 
 ## Reported results
 
